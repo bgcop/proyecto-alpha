@@ -1,30 +1,39 @@
-const app = document.querySelector<HTMLDivElement>('#app')!
+import './style.css'
 
-app.innerHTML = `
-  <div>
-    <input type="text" id="userInput" placeholder="Ingresa texto..." style="padding: 10px; width: 300px;" />
-    <button id="submitBtn" style="padding: 10px;">Enviar a NestJS</button>
-    <h3 style="margin-top: 20px;">Respuesta del Servidor:</h3>
-    <div id="responseBox" style="padding: 20px; border: 1px dashed #ccc; width: 80%; max-width: 400px; margin: 0 auto; min-height: 50px;"></div>
+document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+  <div style="font-family: Arial, sans-serif; text-align: center; margin-top: 50px;">
+    <h1>Echo Tester - Proyecto Alpha</h1>
+    <input 
+      type="text" 
+      id="message" 
+      placeholder="Ingresa un texto..." 
+      style="padding: 10px; font-size: 16px; width: 300px; margin-right: 10px;"
+    >
+    <button id="sendBtn" style="padding: 10px; font-size: 16px; cursor: pointer;">
+      Enviar a NestJS
+    </button>
+    <div style="margin-top: 20px; font-size: 18px;">
+      <b>Respuesta del Backend:</b> <span id="response" style="color: blue;"></span>
+    </div>
   </div>
 `
 
-const btn = document.getElementById('submitBtn');
-const input = document.getElementById('userInput') as HTMLInputElement;
-const responseBox = document.getElementById('responseBox');
+const btn = document.getElementById('sendBtn');
+const input = document.getElementById('message') as HTMLInputElement;
+const responseSpan = document.getElementById('response');
 
 btn?.addEventListener('click', async () => {
-  const value = input.value;
-  responseBox!.innerHTML = "<i>Cargando...</i>";
+  const text = input.value;
+  responseSpan!.innerText = "Esperando...";
   try {
     const res = await fetch('http://localhost:3000/api/echo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: value })
+      body: JSON.stringify({ message: text }) // Actualizado al input validado por Backend (message)
     });
     const parsed = await res.json();
-    responseBox!.innerHTML = `<strong>Servidor eco retornó:</strong> ${parsed.data}`;
-  } catch(e) {
-    responseBox!.innerHTML = `<span style="color: red">Error de red (¿está encendido NestJS?)</span>`;
+    responseSpan!.innerText = parsed.data || "Sin respuesta"; // Lee el response (data)
+  } catch (error) {
+    responseSpan!.innerText = "❌ Error de conexión CORS/Servidor caído";
   }
 });
