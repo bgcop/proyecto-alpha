@@ -40,7 +40,7 @@ btn?.addEventListener('click', async () => {
   responseContainer!.style.display = 'block';
   responseSpan!.innerHTML = "<span style='color: var(--text-muted)'>Cargando NestJS...</span>";
   btn.innerHTML = "Procesando...";
-  btn.style.opacity = "0.7";
+  btn.setAttribute('disabled', '');
   
   try {
     const res = await fetch('http://localhost:3000/api/echo', {
@@ -54,6 +54,6 @@ btn?.addEventListener('click', async () => {
     responseSpan!.innerHTML = "<span style='color: var(--error)'>❌ Error CORS o Servidor Apagado</span>";
   } finally {
     btn.innerHTML = "Enviar Mensaje";
-    btn.style.opacity = "1";
+    btn.removeAttribute('disabled');
   }
 });
